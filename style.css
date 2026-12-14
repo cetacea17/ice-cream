@@ -1,0 +1,1115 @@
+
+/* 整個網頁的背景 */
+body {
+    background-color: #c29e81;
+    text-align: center; /*文字對齊*/
+    font-family: Arial, sans-serif; /*字體*/
+}
+
+/* 遊戲標題 */
+h1 {
+    color: #813a20;
+    font-size: 45px;
+    margin-top: 100px;
+}
+
+/* 遊戲介紹 */
+p {
+    color: #805b4b;
+    font-size: 22px;
+}
+
+/* 開始遊戲按鈕 */
+button {
+    background-color: #f50d43;
+    color: white;
+    font-size: 24px;
+    padding: 15px 40px;
+    border: 4px solid white;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+/* 左上角語言按鈕 */
+#languageBtn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+}
+
+/* 右上角兩個按鈕 */
+.top-right {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* 人物放在中間 */
+.character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 遊戲人物大小 */
+.character img {
+    width: 250px;
+    height: 350px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+/* 人物容器 */
+.character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+}
+
+/* 人物圖片 */
+.character img {
+    width: 250px;
+    height: 300px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    animation: breathing 2.5s ease-in-out infinite;
+}
+/* 人物與攤車的共同容器 */
+.shop-scene {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* 攤車大小 */
+.stall img {
+    width: 400px;
+    height: 350px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    transform: translate(20px, 0px);
+}
+
+/* 人物大小 */
+.character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 0;
+    transform: translate(-30px, -30px);
+}
+
+.character img {
+    width: 250px;
+    height: 300px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* 自然呼吸動畫 */
+@keyframes breathing {
+    0% {
+        transform: scale(1) translateY(0px);
+    }
+
+    50% {
+        transform: scale(1.03) translateY(-3px);
+    }
+
+    100% {
+        transform: scale(1) translateY(0px);
+    }
+}
+
+/* 劇情漫畫畫面 */
+.story-scene {
+    width: 80%;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #f5e6c8;
+    border: 5px solid #493525;
+    text-align: center;
+}
+
+/* 董事照片排列 */
+.directors {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0px;
+    margin: 30px 0;
+}
+
+.directors img {
+    width: 25%;
+    max-width: 180px;
+    height: 220px;
+    object-fit: contain;
+}
+
+/* 單獨放大喬 */
+.directors img:nth-child(2) {
+    transform: scale(1.3);
+}
+/* 對話框 */
+.dialogue {
+    background: white;
+    border: 3px solid #493525;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 20px;
+    font-size: 20px;
+}
+/* 讓三位董事更靠近 */
+.directors img:nth-child(1) {
+    margin-right: -70px;
+}
+
+.directors img:nth-child(2) {
+    margin-right: -70px;
+}
+/* 右上角音樂開關按鈕 */
+#musicBtn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    font-size: 28px;
+    border-radius: 50%;
+    line-height: 1;
+}
+
+/* 音樂關閉時的樣式 */
+#musicBtn.off {
+    background-color: #8a7566;
+}
+
+/* ===== 像素風遊戲封面 ===== */
+
+.cover-page {
+    margin: 0;
+    min-height: 100vh;
+    text-align: center;
+    color: #70472f;
+    background:
+        linear-gradient(
+            180deg,
+            #fff5df 0%,
+            #f8dfb5 100%
+        );
+    font-family: "Courier New", monospace;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* 遊戲標題區 */
+.cover-page .game-title {
+    margin: 15px auto 25px;
+}
+
+.cover-page .subtitle {
+    color: #b47b4b;
+    font-size: 14px;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.cover-page h1 {
+    color: #9b5935;
+    font-size: 38px;
+    text-shadow: 3px 3px 0 #e9bd80;
+    margin: 12px 0;
+}
+
+.cover-page .game-title h2 {
+    font-size: 19px;
+    color: #805438;
+    margin: 10px;
+}
+
+/* 人物與攤車展示框 */
+.cover-page .shop-scene {
+    max-width: 900px;
+    width: 90%;
+    margin: 25px auto;
+    padding: 20px;
+    background: #fff8e9;
+    border: 5px solid #a8754e;
+    border-radius: 8px;
+    box-shadow:
+        7px 7px 0 #d4a477,
+        inset 0 0 0 4px #f2d9b6;
+}
+
+/* 歡迎文字 */
+.cover-page .welcome-text {
+    color: #895b3b;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+/* 開始遊戲按鈕 */
+.cover-page .start-btn {
+    background: #b87545;
+    color: #fff8e9;
+    border: 4px solid #75472e;
+    padding: 14px 35px;
+    font-size: 21px;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 5px 5px 0 #75472e;
+    transition: 0.2s;
+}
+
+.cover-page .start-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #75472e;
+}
+
+/* 音樂按鈕 */
+.cover-page #musicBtn {
+    background: #f2d6a9;
+    border: 3px solid #a8754e;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+/* ===== 排行榜 ===== */
+
+/* 排行榜按鈕：放在音樂按鈕左邊 */
+#rankBtn {
+    position: absolute;
+    top: 20px;
+    right: 90px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 8px;
+    background: #f2d6a9;
+    border: 3px solid #a8754e;
+    cursor: pointer;
+}
+
+#rankBtn:hover {
+    background: #ffe4b5;
+}
+
+/* 半透明背景 */
+.rank-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(60, 35, 20, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.rank-modal[hidden] {
+    display: none;
+}
+
+.rank-panel {
+    position: relative;
+    width: 90%;
+    max-width: 480px;
+    padding: 20px 22px 18px;
+    background: #fff8e9;
+    border: 5px solid #a8754e;
+    border-radius: 8px;
+    box-shadow: 7px 7px 0 #d4a477, inset 0 0 0 4px #f2d9b6;
+    font-family: "Courier New", monospace;
+}
+
+.rank-title {
+    margin: 4px 0 16px;
+    color: #9b5935;
+    font-size: 24px;
+    text-shadow: 2px 2px 0 #e9bd80;
+}
+
+.rank-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 4px 9px;
+    font-size: 16px;
+    background: #b87545;
+    border: 3px solid #75472e;
+    border-radius: 4px;
+}
+
+.rank-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.rank-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 8px 12px;
+    background: #f8e8c8;
+    border: 3px solid #c9a073;
+    text-align: left;
+}
+
+.rank-no {
+    width: 30px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #805438;
+    text-align: center;
+}
+
+.rank-item img {
+    width: 56px;
+    height: 56px;
+    border: 3px solid #a8754e;
+    border-radius: 50%;
+    background: #fff;
+    object-fit: cover;
+    object-position: top center;
+    flex-shrink: 0;
+}
+
+.rank-item.player img {
+    background: #3a2a22;
+    object-position: center 15%;
+}
+
+.rank-name {
+    flex: 1;
+    font-size: 19px;
+    font-weight: bold;
+    color: #70472f;
+}
+
+.rank-money {
+    font-size: 17px;
+    font-weight: bold;
+    color: #b8402a;
+}
+
+.rank-item.gold   { background: #ffe9a0; border-color: #d9a520; }
+.rank-item.silver { background: #eceff1; border-color: #9ea7ad; }
+.rank-item.bronze { background: #f6d6b4; border-color: #b9783f; }
+.rank-item.player { background: #ffd9d9; border-color: #e0526a; margin-top: 6px; }
+
+.rank-tip {
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: #895b3b;
+}
+
+/* 各董事全身照只裁切臉部當頭像 */
+.rank-item.gold img {
+    object-view-box: inset(11% 27% 60% 27%);
+    object-fit: cover;
+}
+
+.rank-item.silver img {
+    object-view-box: inset(6% 21% 67% 21%);
+    object-fit: cover;
+}
+
+/* 第 4～8 名的虛構人物：用文字頭像 */
+.rank-item .avatar {
+    width: 56px;
+    height: 56px;
+    border: 3px solid #a8754e;
+    border-radius: 50%;
+    background: #e9c9a0;
+    color: #70472f;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 50px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* 排行榜較長，視窗內可捲動 */
+.rank-panel {
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.rank-item.normal {
+    background: #f8e8c8;
+}
+
+.rank-gap {
+    margin: 4px 0 -4px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #a8754e;
+    letter-spacing: 6px;
+}
+
+.rank-no-wide { width: 44px; font-size: 20px; }
+.rank-gap { list-style: none; text-align: center; }
+
+/* 讓 9 列排行榜更緊湊 */
+.rank-item { margin-bottom: 6px; padding: 5px 12px; }
+.rank-item img, .rank-item .avatar { width: 48px; height: 48px; line-height: 42px; font-size: 20px; }
+.rank-title { margin-bottom: 10px; }
+.rank-tip { margin-top: 8px; }
+
+.rank-item.bronze img {
+    object-view-box: inset(1% 0% 51% 0%);
+    object-fit: contain;
+}
+/* ===== 角色換裝區 ===== */
+
+/* 換裝按鈕：排行榜按鈕左邊 */
+#wardrobeBtn {
+    position: absolute;
+    top: 20px;
+    right: 160px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 8px;
+    background: #f2d6a9;
+    border: 3px solid #a8754e;
+    cursor: pointer;
+}
+
+#wardrobeBtn:hover {
+    background: #ffe4b5;
+}
+
+.wardrobe-preview {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 260px;
+    padding: 10px;
+    background: #fff;
+    border: 4px solid #c9a073;
+    box-sizing: border-box;
+}
+
+.wardrobe-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.wardrobe-name {
+    margin: 10px 0;
+    font-size: 20px;
+    font-weight: bold;
+    color: #70472f;
+}
+
+.wardrobe-list {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.costume-card {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 6px;
+    background: #f8e8c8;
+    border: 3px solid #c9a073;
+    border-radius: 6px;
+    color: #70472f;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.costume-card img {
+    width: 100%;
+    height: 90px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.costume-card:hover {
+    background: #ffe9a0;
+}
+
+.costume-card.selected {
+    background: #ffe9a0;
+    border-color: #d9a520;
+}
+
+.costume-name {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.costume-tag {
+    padding: 2px 10px;
+    font-size: 13px;
+    background: #b87545;
+    color: #fff8e9;
+    border-radius: 4px;
+}
+
+.costume-card.selected .costume-tag {
+    background: #b8402a;
+}
+
+/* 排行榜裡的玩家頭像：依造型裁出臉部 */
+.rank-item.player img[data-costume="girl"] {
+    object-view-box: inset(0% 0% 48% 0%);
+    object-fit: cover;
+    object-position: center;
+}
+
+.rank-item.player img[data-costume="glasses"] {
+    object-view-box: inset(2% 20% 55% 20%);
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 520px) {
+    #wardrobeBtn { right: 160px; }
+    .wardrobe-preview { height: 200px; }
+}
+
+/* ===== 劇情漫畫格動畫 ===== */
+
+.comic-page {
+    background-color: #c29e81;
+}
+
+.story-scene.comic {
+    width: 92%;
+    max-width: 860px;
+    padding: 20px 22px 24px;
+    font-family: "Courier New", monospace;
+    box-sizing: border-box;
+}
+
+.comic .scene-title {
+    margin: 0 0 16px;
+    color: #813a20;
+    font-size: 26px;
+}
+
+.comic-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.comic-grid.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+/* 漫畫格：粗黑框，用「砰」地一聲蓋上畫面的方式出現 */
+.panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 120px;
+    background: #fff;
+    border: 5px solid #1d1410;
+    box-shadow: 6px 6px 0 #1d1410;
+    opacity: 0;
+    transform-origin: center;
+    animation: panelSlam 0.45s cubic-bezier(0.2, 1.5, 0.4, 1) var(--d, 0s) forwards;
+}
+
+@keyframes panelSlam {
+    0%   { opacity: 0; transform: scale(1.45) rotate(-4deg); }
+    60%  { opacity: 1; transform: scale(0.97) rotate(0.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+/* 格 1：董事會 */
+.panel-board {
+    height: 300px;
+    background:
+        radial-gradient(circle, rgba(129, 58, 32, 0.18) 2px, transparent 2.5px) 0 0 / 14px 14px,
+        #f5e6c8;
+}
+
+.directors-row {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+.director {
+    height: 215px;
+    width: auto;
+    margin: 0 -14px;
+    object-fit: contain;
+    opacity: 0;
+    animation: directorRise 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+
+.director.d2 { height: 250px; z-index: 2; }
+
+.director.d1 { animation-delay: 0.8s; }
+.director.d2 { animation-delay: 1.3s; }
+.director.d3 { animation-delay: 1.8s; }
+
+@keyframes directorRise {
+    0%   { opacity: 0; transform: translateY(70px) scale(0.9); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.board-table {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38px;
+    background: #6b4429;
+    border-top: 5px solid #1d1410;
+    z-index: 3;
+}
+
+/* 集中線 */
+.speed-lines {
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+        from 0deg at 50% 55%,
+        rgba(29, 20, 16, 0.10) 0deg 3deg,
+        transparent 3deg 9deg
+    );
+    pointer-events: none;
+}
+
+.speed-lines.shock {
+    background: repeating-conic-gradient(
+        from 0deg at 50% 50%,
+        rgba(29, 20, 16, 0.55) 0deg 2deg,
+        transparent 2deg 8deg
+    );
+    animation: shockPulse 0.18s steps(2) 6 1.2s;
+}
+
+@keyframes shockPulse {
+    50% { transform: scale(1.08) rotate(2deg); }
+}
+
+/* 格 2：對話 */
+.panel-talk {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 22px 16px;
+    background:
+        radial-gradient(circle, rgba(129, 58, 32, 0.15) 2px, transparent 2.5px) 0 0 / 14px 14px,
+        #fff3d6;
+}
+
+.bubble {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    min-height: 64px;
+    padding: 16px 20px;
+    background: #fff;
+    border: 4px solid #1d1410;
+    border-radius: 28px;
+    box-sizing: border-box;
+}
+
+.bubble::after {
+    content: "";
+    position: absolute;
+    left: 42px;
+    top: -24px;
+    border: 12px solid transparent;
+    border-bottom: 18px solid #1d1410;
+}
+
+.bubble p {
+    margin: 0;
+    min-height: 1.4em;
+    color: #1d1410;
+    font-size: 21px;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+/* 想法泡泡：雲朵感的圓角與小圓點 */
+.bubble.thought {
+    border-radius: 50px;
+}
+
+.bubble.thought::after {
+    left: 28px;
+    top: -26px;
+    width: 14px;
+    height: 14px;
+    border: 4px solid #1d1410;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: -10px -14px 0 -2px #fff, -10px -14px 0 1px #1d1410;
+}
+
+/* 第二幕：老闆那格 */
+.panel-boss {
+    height: 320px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background: #fff;
+}
+
+.boss-img {
+    position: relative;
+    height: 290px;
+    max-width: 90%;
+    object-fit: contain;
+    image-rendering: pixelated;
+    z-index: 1;
+    animation: bossShake 0.12s linear 8 1s;
+}
+
+@keyframes bossShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.sfx {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    z-index: 2;
+    color: #d62a18;
+    font-size: 54px;
+    font-weight: 900;
+    -webkit-text-stroke: 3px #1d1410;
+    paint-order: stroke fill;
+    transform: rotate(10deg);
+    opacity: 0;
+    animation: sfxPop 0.3s cubic-bezier(0.2, 1.8, 0.4, 1) 1.1s forwards;
+}
+
+@keyframes sfxPop {
+    0%   { opacity: 0; transform: scale(0.2) rotate(30deg); }
+    100% { opacity: 1; transform: scale(1) rotate(10deg); }
+}
+
+/* 下一幕按鈕：動畫結束後才出現 */
+.next-btn {
+    margin-top: 22px;
+    padding: 12px 32px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #fff8e9;
+    background: #b87545;
+    border: 4px solid #75472e;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #75472e;
+    cursor: pointer;
+    /* 動畫播完前先藏起來，並稍微往下 */
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 0.4s, transform 0.4s, box-shadow 0.12s, background 0.2s;
+}
+
+.story-scene.done .next-btn {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    /* 出現後輕輕上下浮動，提醒玩家可以按 */
+    animation: next-bob 1.6s ease-in-out 0.6s infinite;
+}
+.story-scene.done .next-btn:hover {
+    background: #c98550;
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #75472e;
+    animation-play-state: paused;
+}
+.story-scene.done .next-btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 #75472e;
+}
+.next-btn:focus-visible {
+    outline: 3px solid #1d6fd1;
+    outline-offset: 3px;
+}
+@keyframes next-bob {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 -4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .story-scene.done .next-btn { animation: none; }
+}
+
+.skip-tip {
+    margin: 10px 0 0;
+    color: #805b4b;
+    font-size: 13px;
+}
+
+.story-scene.done .skip-tip {
+    visibility: hidden;
+}
+
+/* 點擊跳過：所有動畫直接到結尾 */
+.story-scene.skip .panel,
+.story-scene.skip .director,
+.story-scene.skip .sfx,
+.story-scene.skip .boss-img,
+.story-scene.skip .speed-lines {
+    animation: none;
+    opacity: 1;
+    transform: none;
+}
+
+@media (max-width: 640px) {
+    .comic-grid.two-col { grid-template-columns: 1fr; }
+    .panel-board { height: 250px; }
+    .director { height: 165px; margin: 0 -10px; }
+    .director.d2 { height: 195px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .panel, .director, .sfx, .boss-img, .speed-lines {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+/* ===== 第三幕：請求 ===== */
+
+.panel-boss.night {
+    background: #1b2236;
+}
+
+/* 聚光燈 */
+.spotlight {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 62%, rgba(255, 240, 190, 0.55) 0%, rgba(255, 240, 190, 0.15) 45%, transparent 70%);
+    animation: spotFade 1.2s ease-out 0.5s both;
+}
+
+@keyframes spotFade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* 角色輕輕上下晃動，像在等待回答 */
+.boss-img.plead {
+    animation: pleadBob 1.8s ease-in-out infinite;
+}
+
+@keyframes pleadBob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+}
+
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+
+    /* 一開始隱藏選項 */
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.4s;
+}
+
+/* 第三幕動畫結束後，顯示選項 */
+#scene3.done .choices {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+.choice-btn {
+    min-width: 170px;
+    padding: 12px 32px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #fff8e9;
+    background: #b87545;
+    border: 4px solid #75472e;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #75472e;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* 再想想按鈕 */
+.choice-btn.maybe {
+    background: #8a7566;
+    border-color: #493b32;
+    box-shadow: 5px 5px 0 #493b32;
+}
+
+/* 滑鼠移上去 */
+.choice-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #75472e;
+}
+
+.choice-btn.maybe:hover {
+    box-shadow: 3px 3px 0 #493b32;
+}
+
+
+.story-scene.skip .boss-img.plead {
+    animation: pleadBob 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .spotlight { animation: none; }
+}
+
+
+/* ===== 語言切換區 ===== */
+
+#langBtn {
+    position: absolute;
+    top: 20px;
+    right: 230px;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    font-size: 28px;
+    line-height: 1;
+    border-radius: 8px;
+    background: #f2d6a9;
+    border: 3px solid #a8754e;
+    cursor: pointer;
+}
+
+#langBtn:hover {
+    background: #ffe4b5;
+}
+
+.lang-card {
+    padding: 14px 6px;
+}
+
+.lang-big {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.lang-sample {
+    margin: 14px 0 4px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #70472f;
+}
+
+/* 注音模式：只顯示注音，每個字一組 */
+.zp {
+    display: inline-block;
+    margin: 0 0.16em;
+    white-space: nowrap;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+    letter-spacing: 0;
+}
+
+.lang-zy .rank-item .avatar {
+    font-size: 15px;
+    line-height: 42px;
+}
+
+/* 注音模式：行距加大，避免注音貼到上一行 */
+
+@media (max-width: 520px) {
+    #langBtn { right: 230px; }
+}
+
+body.comic-page,
+body.cover-page,
+body.register-page {
+    background:
+        radial-gradient(circle, rgba(117, 71, 46, .10) 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(180deg, #d9b48a 0%, #c49a70 100%);
+    background-attachment: fixed;
+}
+.story-scene.comic {
+    background: #f6e5c5;
+    box-shadow:
+        inset 0 0 0 5px #f2d9b6,
+        8px 8px 0 rgba(74, 42, 24, .25);
+}
+.game-page {
+    background: linear-gradient(180deg, #fff5df 0%, #f8dfb5 100%);
+}
+body.comic-page,
+body.cover-page,
+body.register-page {
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 240, 210, .55) 0, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(184, 117, 69, .30) 0, transparent 45%),
+        radial-gradient(circle, rgba(117, 71, 46, .10) 2px, transparent 3px) 0 0 / 28px 28px,
+        linear-gradient(180deg, #d9b48a 0%, #c49a70 100%);
+    background-attachment: fixed;
+}
+body.comic-page::before,
+body.cover-page::before,
+body.register-page::before {
+    content: "";
+    position: fixed;
+    left: 0; right: 0; top: 0;
+    height: 16px;
+    z-index: 0;
+    background: repeating-linear-gradient(90deg, #d9534f 0 28px, #fff8e9 28px 56px);
+    border-bottom: 3px solid #75472e;
+    pointer-events: none;
+}
+.comic .panel {
+    background-image: linear-gradient(135deg, rgba(255,255,255,.35) 0 50%, transparent 50%);
+    background-size: 12px 12px;
+}
+.scene-title {
+    display: inline-block;
+    padding-bottom: 6px;
+    border-bottom: 4px double #b87545;
+}
+/* 第三幕：角色那格維持純深色底＋聚光燈，不要斜紋方格 */
+.comic .panel.panel-boss.night {
+    background-image: none;
+    background-color: #1b2236;
+}
+
+/* 第三幕角色那格：維持深藍底加聚光燈，不套用方格紋 */
+.comic .panel.panel-boss.night {
+    background-image: none;
+    background-color: #1b2236;
+}

@@ -1,0 +1,153 @@
+/* 註冊頁專用樣式：只作用在 body.register-page，不影響其他頁面 */
+.register-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.register-page h1 {
+    margin: 24px 0 8px;
+}
+
+.register-page .intro {
+    max-width: 440px;
+    margin: 0 0 22px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #805438;
+}
+
+/* ===== 表單卡片 ===== */
+.register-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 26px 24px 24px;
+    text-align: left;
+    background: #fff8e9;
+    border: 5px solid #a8754e;
+    border-radius: 8px;
+    box-shadow: 7px 7px 0 #d4a477, inset 0 0 0 4px #f2d9b6;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #4a2a18;
+}
+
+.field input {
+    width: 100%;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 17px;
+    color: #4a2a18;
+    background: #fff;
+    border: 3px solid #a8754e;
+    border-radius: 0;
+    box-sizing: border-box;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.field input::placeholder {
+    color: #b9a08a;
+}
+
+.field input:focus {
+    outline: none;
+    background: #fffdf5;
+    border-color: #75472e;
+    box-shadow: 3px 3px 0 #d4a477;
+}
+
+.field .hint {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #805438;
+}
+
+/* ===== 送出按鈕 ===== */
+.register-btn {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 14px 20px;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: bold;
+    color: #fff8e9;
+    background: #b87545;
+    border: 4px solid #75472e;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #75472e;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+}
+
+.register-btn:hover:not(:disabled) {
+    background: #c98550;
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 #75472e;
+}
+
+.register-btn:active:not(:disabled) {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 #75472e;
+}
+
+.register-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.register-btn:focus-visible,
+.back-link:focus-visible {
+    outline: 3px solid #1d6fd1;
+    outline-offset: 3px;
+}
+
+/* ===== 狀態訊息（register.js 會把文字放進 #message）===== */
+.register-page #message {
+    min-height: 24px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+    color: #9b3d22;
+}
+
+/* ===== 返回封面 ===== */
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #75472e;
+    text-decoration: none;
+    background: #f2d6a9;
+    border: 3px solid #a8754e;
+    box-shadow: 3px 3px 0 #d4a477;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.back-link:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 #d4a477;
+}
+
+@media (max-width: 480px) {
+    .register-page h1 { font-size: 30px; }
+    .register-card { padding: 20px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .register-btn,
+    .back-link,
+    .field input { transition: none; }
+}

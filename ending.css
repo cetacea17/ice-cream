@@ -1,0 +1,133 @@
+/* ===== 第一名結局動畫（ending.js）===== */
+.ed-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    background: rgba(30, 16, 8, 0.94);
+    font-family: "Courier New", "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+.ed-title { font-size: 28px; font-weight: bold; color: #ffe9a0; text-shadow: 3px 3px 0 #75472e; }
+/* 舞台固定 720×480，再依螢幕大小整個縮放 */
+.ed-frame {
+    position: relative; flex: none; overflow: hidden;
+    width: min(720px, calc(100vw - 16px), calc((100vh - 150px) * 1.5));
+    aspect-ratio: 3 / 2;
+    border: 4px solid #a8754e; box-sizing: content-box; background: #000;
+}
+.ed-stage {
+    position: absolute; left: 0; top: 0; width: 720px; height: 480px; overflow: hidden;
+    transform-origin: 0 0; color: #4a2a18; text-align: center;
+}
+.ed-stage > * { animation: ed-fade 0.5s ease-out; }
+@keyframes ed-fade { from { opacity: 0; } }
+
+.ed-buttons { display: flex; gap: 12px; }
+.ed-overlay button {
+    padding: 8px 20px; font-family: inherit; font-size: 17px; font-weight: bold; color: #fff8e9;
+    background: #b87545; border: 4px solid #75472e; border-radius: 0; cursor: pointer;
+}
+.ed-overlay button[hidden] { display: none; }
+
+.ed-caption {
+    position: absolute; left: 20px; right: 20px; bottom: 14px; z-index: 6;
+    padding: 10px; font-size: 26px; font-weight: bold;
+    background: #fff; border: 4px solid #1d1410; box-shadow: 5px 5px 0 #1d1410;
+}
+
+/* ----- 記者會 ----- */
+.ed-conf {
+    position: absolute; left: 0; top: 0; width: 720px; height: 480px; overflow: hidden;
+    background: repeating-linear-gradient(90deg, #6d7f99 0 60px, #647690 60px 120px);
+}
+.ed-banner {
+    position: absolute; left: 40px; right: 40px; top: 22px; padding: 12px 0;
+    font-size: 48px; font-weight: bold; letter-spacing: 10px; color: #ffe9a0;
+    background: #c8201a; border: 4px solid #ffd45a; box-shadow: 0 8px 0 rgba(0,0,0,.3);
+}
+.ed-director { position: absolute; bottom: 45px; width: 200px; height: 300px; transform-origin: 50% 80%; animation: ed-bow 2.4s ease-in-out 0.8s infinite; }
+.ed-director img { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); height: 300px; }
+.ed-chun { left: 70px; }
+.ed-qiao { left: 260px; }
+.ed-qiao img { height: 385px; bottom: -42px; }   /* 喬.png 四周留白較多，放大一點 */
+.ed-jian { left: 450px; }
+@keyframes ed-bow {          /* 鞠躬道歉 */
+    0%, 20%, 80%, 100% { transform: translateY(0) scaleY(1); }
+    40%, 60% { transform: translateY(22px) scaleY(0.93); }
+}
+.ed-table {
+    position: absolute; left: 30px; right: 30px; bottom: 0; height: 140px; z-index: 2;
+    display: flex; justify-content: space-around; align-items: flex-start; padding-top: 14px;
+    background: linear-gradient(#f4f4f4, #cfcfcf); border-top: 8px solid #8a5232;
+}
+.ed-plate { min-width: 110px; padding: 4px 10px; font-size: 24px; font-weight: bold; background: #fff8e9; border: 3px solid #75472e; }
+.ed-mics { position: absolute; left: 0; right: 0; bottom: 126px; z-index: 3; font-size: 36px; word-spacing: 50px; }
+.ed-flash { position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #fff; opacity: 0; animation: ed-flash 1.7s steps(1) infinite; }
+@keyframes ed-flash { 0% { opacity: .7; } 5% { opacity: 0; } 55% { opacity: .5; } 59% { opacity: 0; } }
+
+/* 電視裡的記者會：董事和桌子往左靠，右邊留給主角 */
+.ed-with-hero .ed-chun { left: 12px; }
+.ed-with-hero .ed-qiao { left: 175px; }
+.ed-with-hero .ed-jian { left: 338px; }
+.ed-with-hero .ed-table { right: 200px; }
+.ed-with-hero .ed-mics { right: 170px; word-spacing: 28px; }
+.ed-guest { position: absolute; right: 10px; bottom: 56px; z-index: 3; height: 310px; max-width: 190px; object-fit: contain; object-position: bottom; }
+
+/* ----- 街道 ----- */
+.ed-street { position: absolute; inset: 0; background: linear-gradient(#9fd6ff 0 55%, #b9a58f 55%); }
+.ed-road { position: absolute; left: 0; right: 0; bottom: 0; height: 215px; background: #6e6a66; clip-path: polygon(40% 0, 60% 0, 92% 100%, 8% 100%); }
+.ed-fan, .ed-reporter { display: inline-block; width: 62px; }
+.ed-fan svg, .ed-reporter svg { display: block; width: 100%; }
+.ed-fan { animation: ed-jump 0.7s ease-in-out infinite alternate; }
+@keyframes ed-jump { to { transform: translateY(-14px); } }
+.ed-crowd { position: absolute; display: flex; flex-wrap: wrap; justify-content: center; }
+.ed-crowd-left  { left: 6px;  bottom: 80px; width: 200px; }
+.ed-crowd-right { right: 6px; bottom: 80px; width: 200px; }
+.ed-crowd-back  { left: 0; right: 0; bottom: 170px; flex-wrap: nowrap; }
+.ed-sign { position: absolute; top: 80px; padding: 8px 14px; font-size: 30px; font-weight: bold; color: #ffe9a0; background: #c8201a; border: 4px solid #ffd45a; }
+.ed-sign-left  { left: 24px;  transform: rotate(-6deg); }
+.ed-sign-right { right: 24px; transform: rotate(6deg); }
+.ed-hero { position: absolute; left: 50%; bottom: 80px; height: 260px; transform: translateX(-50%); transform-origin: 50% 100%; }
+.ed-walk { animation: ed-walk 4.5s ease-out both; }
+@keyframes ed-walk {         /* 從遠方走過來 */
+    from { transform: translate(-50%, -90px) scale(0.35); }
+    to   { transform: translate(-50%, 0) scale(1); }
+}
+.ed-center { bottom: 40px; }
+.ed-confetti { position: absolute; top: -12px; width: 8px; height: 12px; animation: ed-fall 3.9s linear infinite; }
+@keyframes ed-fall { to { transform: translateY(500px) rotate(540deg); } }
+
+/* ----- 採訪 ----- */
+.ed-reporter { position: absolute; bottom: 20px; width: 130px; z-index: 2; }
+.ed-rep-left  { left: 100px; }
+.ed-rep-right { right: 100px; transform: scaleX(-1); }
+.ed-bubble { position: absolute; z-index: 5; max-width: 300px; padding: 12px 16px; font-size: 24px; font-weight: bold; line-height: 1.5; background: #fff; border: 4px solid #1d1410; border-radius: 22px; }
+.ed-ask    { left: 16px;  top: 16px; animation: ed-pop 0.3s 0.8s both; }
+.ed-answer { right: 16px; top: 16px; animation: ed-pop 0.3s 3.2s both; }
+@keyframes ed-pop { from { opacity: 0; transform: scale(0.6); } }
+
+/* ----- 電視與客廳 ----- */
+.ed-home { position: absolute; inset: 0; background: #2b2540; }
+.ed-tv { position: absolute; left: 0; top: 0; width: 720px; height: 480px; box-sizing: border-box; padding: 18px; background: #17120f; transform-origin: 0 0; }
+.ed-screen { position: relative; width: 684px; height: 444px; overflow: hidden; }
+.ed-broadcast { position: absolute; left: 0; top: 0; transform: scale(0.95, 0.925); transform-origin: 0 0; width: 720px; height: 480px; }
+.ed-live { position: absolute; right: 6px; top: 4px; z-index: 6; padding: 3px 10px; font-size: 22px; font-weight: bold; color: #fff; background: #c8201a; }
+.ed-ticker { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; padding: 8px; font-size: 25px; font-weight: bold; color: #fff; background: #123a7a; border-top: 5px solid #ffd45a; }
+.ed-stand, .ed-viewer { display: none; }
+/* 客廳：電視縮小、觀眾背對鏡頭 */
+.ed-room { background: radial-gradient(ellipse at 50% 30%, #55517a 0%, #2b2540 55%, #17132a 100%); }
+.ed-room .ed-tv { transform: translate(166px, 14px) scale(0.54); box-shadow: 0 0 90px 30px rgba(150, 200, 255, .35); animation: ed-zoom 2s ease-in-out; }
+@keyframes ed-zoom { from { transform: translate(0, 0) scale(1); } }
+.ed-room .ed-stand { display: block; position: absolute; left: 190px; top: 273px; width: 340px; height: 46px; background: #5a3a28; border-top: 8px solid #8a5232; }
+.ed-room .ed-viewer { display: block; position: absolute; left: 210px; bottom: 0; width: 300px; height: 190px; z-index: 7; animation: ed-rise 2s ease-out; }
+.ed-viewer svg { position: absolute; left: 40px; bottom: 40px; width: 220px; }
+.ed-sofa { position: absolute; left: -70px; right: -70px; bottom: 0; height: 60px; background: #8a3f3a; border: 6px solid #4d201d; border-bottom: 0; border-radius: 34px 34px 0 0; }
+@keyframes ed-rise { from { transform: translateY(200px); } }
+
+/* 注音模式字比較寬，縮小一點 */
+.lang-zy .ed-banner { font-size: 32px; letter-spacing: 2px; }
+.lang-zy .ed-caption, .lang-zy .ed-bubble, .lang-zy .ed-ticker, .lang-zy .ed-sign { font-size: 19px; }
+.lang-zy .ed-plate { font-size: 16px; }
+.lang-zy .ed-caption { bottom: 6px; padding: 4px 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ed-overlay * { animation: none !important; }
+}

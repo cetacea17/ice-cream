@@ -1,0 +1,225 @@
+/* 管理頁專用樣式：獨立檔案，不影響遊戲的 style.css */
+:root {
+    --paper: #fff8e9;
+    --cream: #f8e8c8;
+    --line: #c9a073;
+    --edge: #a8754e;
+    --ink: #4a2a18;
+    --ink-soft: #805438;
+    --brown: #75472e;
+    --accent: #b87545;
+    --danger: #b8402a;
+    --danger-bg: #ffe3dc;
+}
+
+* { box-sizing: border-box; }
+
+body.admin-page {
+    margin: 0;
+    padding: 24px 16px 48px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff5df 0%, #f8dfb5 100%);
+    color: var(--ink);
+    font-family: "Courier New", "Noto Sans TC", "Microsoft JhengHei", monospace;
+    text-align: left;
+}
+
+.admin-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* ===== 頁首 ===== */
+.admin-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.admin-header h1 {
+    margin: 0;
+    font-size: 32px;
+    color: #9b5935;
+    text-shadow: 3px 3px 0 #e9bd80;
+}
+
+.admin-header p {
+    margin: 6px 0 0;
+    font-size: 16px;
+    color: var(--ink-soft);
+}
+
+/* ===== 面板 ===== */
+.panel {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: var(--paper);
+    border: 5px solid var(--edge);
+    border-radius: 8px;
+    box-shadow: 7px 7px 0 #d4a477, inset 0 0 0 4px #f2d9b6;
+}
+
+.panel h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--brown);
+}
+
+.panel .hint {
+    margin: 0 0 16px;
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+
+/* ===== 按鈕 ===== */
+.admin-page button {
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--paper);
+    background: var(--accent);
+    border: 4px solid var(--brown);
+    border-radius: 0;
+    box-shadow: 4px 4px 0 var(--brown);
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.admin-page button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--brown);
+}
+
+.admin-page button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 var(--brown);
+}
+
+.admin-page button:focus-visible,
+.admin-page input:focus-visible {
+    outline: 3px solid #1d6fd1;
+    outline-offset: 2px;
+}
+
+.admin-page button.danger {
+    background: var(--danger);
+    border-color: #6d1f10;
+    box-shadow: 4px 4px 0 #6d1f10;
+}
+
+.admin-page button.danger:hover { box-shadow: 2px 2px 0 #6d1f10; }
+.admin-page button.danger:active { box-shadow: 0 0 0 #6d1f10; }
+
+/* ===== 狀態訊息 ===== */
+.status {
+    min-height: 24px;
+    margin: 14px 0 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--ink-soft);
+}
+
+/* ===== 玩家表格（帳本）===== */
+.table-scroll {
+    margin-top: 16px;
+    overflow-x: auto;
+    border: 3px solid var(--line);
+    background: #fff;
+}
+
+.player-table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.player-table th {
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+    color: var(--paper);
+    background: var(--brown);
+    border-bottom: 3px solid #4d2c1a;
+}
+
+.player-table td {
+    padding: 9px 12px;
+    border-bottom: 2px dashed #e6cfaa;
+    word-break: break-all;
+}
+
+.player-table tbody tr:nth-child(even) { background: #fdf3de; }
+.player-table tbody tr:hover { background: var(--cream); }
+
+/* 金幣欄靠右對齊，方便比較數字 */
+.player-table th:last-child,
+.player-table td:last-child {
+    text-align: right;
+    white-space: nowrap;
+    font-weight: bold;
+    color: var(--danger);
+}
+
+.player-table .empty {
+    padding: 28px 12px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-weight: normal;
+    word-break: normal;
+}
+
+/* ===== 刪除區 ===== */
+.panel.danger-zone {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    box-shadow: 7px 7px 0 #e8a89b, inset 0 0 0 4px #f6c9bf;
+}
+
+.panel.danger-zone h2 { color: var(--danger); }
+
+.field-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-end;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 200px;
+}
+
+.field label {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--ink);
+}
+
+.field input {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 3px solid var(--edge);
+    border-radius: 0;
+}
+
+/* ===== 手機版 ===== */
+@media (max-width: 600px) {
+    .admin-header h1 { font-size: 26px; }
+    .panel { padding: 16px; }
+    .admin-page button { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .admin-page button { transition: none; }
+}

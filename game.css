@@ -1,0 +1,416 @@
+/* ===== 遊戲頁：像素風畫面（配色與封面、註冊頁一致）=====
+   注意：.hit-line 的 bottom: 80px 要和 game.js 裡的 hitY = clientHeight - 80 對應，
+   改這個數字時兩邊要一起改。 */
+
+.game-page {
+    margin: 0;
+    padding: 12px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    color: #4a2a18;
+    background: linear-gradient(180deg, #fff5df 0%, #f8dfb5 100%);
+    font-family: "Courier New", "Noto Sans TC", "Microsoft JhengHei", monospace;
+}
+.game-page [hidden] { display: none !important; }
+
+/* ===== 上方資訊：三張小卡片 ===== */
+.game-header {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    width: min(720px, calc(100% - 10px));
+    margin: 0 auto;
+}
+/* 每張卡片：上面是小標籤，下面是大數字，窄螢幕也不會擠到 */
+.game-header > div {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 4px 7px;
+    line-height: 1.2;
+    background: #fff8e9;
+    border: 4px solid #a8754e;
+    box-shadow: 4px 4px 0 #d4a477;
+}
+.game-header small {
+    font-size: 13px;
+    font-weight: bold;
+    color: #805438;
+    white-space: nowrap;
+}
+.game-header b {
+    font-size: 14px;
+    color: #75472e;
+    white-space: nowrap;
+}
+.game-header b span { font-size: 22px; }
+.game-header > div:nth-child(3) b,
+.game-header > div:nth-child(3) small { color: #b8402a; }   /* 連擊用紅色強調 */
+
+/* ===== 客人與對話泡泡 ===== */
+.customer-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: min(720px, calc(100% - 10px));
+    min-height: 56px;
+    margin: 8px auto;
+    text-align: left;
+    font-size: 16px;
+}
+#customer {
+    flex: none;
+    box-sizing: border-box;
+    width: 60px;
+    height: 60px;
+    display: flex;              /* 用 flex 讓表情符號上下左右都置中 */
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding-top: 4px;           /* 往下微調；覺得還要再低就加大這個數字 */
+    font-size: 32px;
+    background: #fff8e9;
+    border: 4px solid #a8754e;
+    border-radius: 50%;
+    box-shadow: 3px 3px 0 #d4a477;
+}
+#message {
+    position: relative;
+    flex: 1;
+    padding: 9px 12px;
+    font-weight: bold;
+    line-height: 1.4;
+    background: #fff;
+    border: 3px solid #75472e;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0 #d4a477;
+}
+#message::before {          /* 指向客人的小尖角 */
+    content: "";
+    position: absolute;
+    left: -11px;
+    top: 50%;
+    margin-top: -8px;
+    border: 8px solid transparent;
+    border-right: 8px solid #75472e;
+    border-left: 0;
+}
+
+/* ===== 遊戲區 ===== */
+.playfield {
+    position: relative;
+    display: flex;
+    width: min(720px, calc(100% - 10px));
+    height: max(380px, calc(100vh - 237px));
+    margin: 0 auto;
+    overflow: hidden;
+    background: #fff5df;
+    border: 5px solid #75472e;
+    border-radius: 10px;
+    box-shadow: 7px 7px 0 #d4a477;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.lane {
+    flex: 1;
+    position: relative;
+    border-right: 2px dashed #d4a477;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.lane:nth-child(even) { background: rgba(212, 164, 119, 0.12); }   /* 隔一道淡淡的底色 */
+.lane:nth-child(5) { border-right: 0; }
+.lane.active {
+    background: linear-gradient(0deg,
+        color-mix(in srgb, var(--flavor, #f8dfb5) 55%, transparent),
+        transparent 60%);
+}
+
+/* 判定圈：物件落到圈中心時按鍵 */
+.lane::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 48px;
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    border: 4px dashed #b87545;
+    border-radius: 50%;
+    opacity: 0.6;
+    pointer-events: none;
+    transition: transform 0.1s, opacity 0.1s;
+}
+.lane.active::after {
+    border-style: solid;
+    border-color: #75472e;
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+.hit-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 80px;
+    height: 4px;
+    background: #b87545;
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+/* 鍵盤提示做成按鍵的樣子 */
+.lane kbd {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    z-index: 4;
+    width: 40px;
+    padding: 3px 0;
+    transform: translateX(-50%);
+    text-align: center;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    color: #75472e;
+    background: #fff8e9;
+    border: 3px solid #75472e;
+    border-radius: 6px;
+    box-shadow: 0 3px 0 #75472e;
+}
+.lane.active kbd {
+    transform: translate(-50%, 3px);
+    box-shadow: 0 0 0 #75472e;
+    background: #f8dfb5;
+}
+
+/* ===== 土耳其冰淇淋長鐵棍 ===== */
+.rod {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    width: 0;
+    pointer-events: none;
+    transition: left 0.07s;
+    z-index: 3;
+}
+.rod-stick {
+    position: absolute;
+    left: -5px;
+    bottom: -40px;
+    width: 10px;
+    height: 80px;
+    background: linear-gradient(90deg, #777, #eee, #777);
+    border-radius: 5px;
+}
+.rod-tip {
+    position: absolute;
+    left: -30px;
+    bottom: 38px;
+    width: 60px;
+    height: 14px;
+    background: linear-gradient(#eee, #888);
+    border-radius: 4px 4px 14px 14px;
+}
+
+/* ===== 落下的物件：bottom 為物件底部位置 ===== */
+.note {
+    position: absolute;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    margin-left: -28px;
+    pointer-events: none;
+    z-index: 2;
+}
+.scoop {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 56px;
+    height: 56px;
+    background: center / contain no-repeat;      /* 圖片依口味在下面指定 */
+    filter: drop-shadow(2px 3px 0 rgba(74, 42, 24, 0.25));
+}
+.playfield[data-flavor="vanilla"] .scoop    { background-image: url("assets/scoop_vanilla.png"); }
+.playfield[data-flavor="strawberry"] .scoop { background-image: url("assets/scoop_strawberry.png"); }
+.playfield[data-flavor="chocolate"] .scoop  { background-image: url("assets/scoop_chocolate.png"); }
+.note.long .trail {
+    position: absolute;
+    left: 12px;
+    bottom: 28px;
+    width: 32px;
+    top: 0;
+    text-align: center;
+    white-space: nowrap;
+    background: var(--flavor);
+    border: 2px solid #75472e;
+    border-radius: 14px;
+    box-sizing: border-box;
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 3px #000;
+    padding-top: 4px;
+}
+/* 甜筒：華夫筒在下、冰淇淋疊在上面 */
+.note.cone .scoop { width: 46px; height: 42px; left: 5px; bottom: 24px; }
+.note.cone .waffle {
+    position: absolute;
+    left: 9px;
+    bottom: -4px;
+    width: 38px;
+    height: 56px;
+    background: url("assets/cone.png") center / contain no-repeat;
+    filter: drop-shadow(2px 3px 0 rgba(74, 42, 24, 0.25));
+}
+
+/* 手：不能按 */
+.note.hand {
+    background: url("assets/hand.png") center / contain no-repeat;
+    filter: drop-shadow(0 3px 0 rgba(184, 64, 42, 0.45));
+}
+
+/* ===== 選單 / 暫停 / 結算 ===== */
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(255, 245, 223, 0.96);
+    color: #4a2a18;
+    overflow: auto;
+}
+.overlay h3 {
+    margin: 0 0 4px;
+    font-size: 28px;
+    color: #9b5935;
+    text-shadow: 3px 3px 0 #e9bd80;
+}
+.overlay p {
+    margin: 4px 0 0;
+    padding: 8px 10px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #805438;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px dashed #c9a073;
+}
+#resultText {
+    padding: 12px 18px;
+    font-size: 17px;
+    line-height: 1.8;
+    background: #fff;
+    border: 3px solid #a8754e;
+    box-shadow: 4px 4px 0 #d4a477;
+}
+#resultText b { font-size: 22px; color: #b8402a; }
+
+/* ===== 按鈕（像素風，和其他頁面一致）===== */
+.game-page :is(.overlay, .controls) button {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff8e9;
+    background: #b87545;
+    border: 4px solid #75472e;
+    border-radius: 0;
+    box-shadow: 4px 4px 0 #75472e;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+}
+.game-page :is(.overlay, .controls) button:hover:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #75472e;
+}
+.game-page :is(.overlay, .controls) button:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 #75472e;
+}
+.game-page :is(.overlay, .controls) button:focus-visible {
+    outline: 3px solid #1d6fd1;
+    outline-offset: 3px;
+}
+.game-page :is(.overlay, .controls) button:disabled { opacity: 0.5; cursor: default; }
+
+/* 三種口味的按鈕用該口味的顏色 */
+#menu button[data-level] {
+    width: min(270px, 100%);
+    font-size: 19px;
+    color: #4a2a18;
+}
+#menu button[data-level="vanilla"]    { background: #f6df9b; }
+#menu button[data-level="strawberry"] { background: #f27b93; }
+#menu button[data-level="chocolate"]  { background: #7a4528; color: #fff8e9; }
+
+.controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 12px 0 0;
+}
+.game-page .controls button { font-size: 16px; padding: 8px 18px; }
+
+/* ===== 手機版 ===== */
+@media (max-width: 480px) {
+    .game-page { padding: 8px 2px; }
+    .game-header small { font-size: 12px; }
+    .game-header b span { font-size: 19px; }
+    .overlay h3 { font-size: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-page :is(.overlay, .controls) button,
+    .lane,
+    .lane::after,
+    .rod { transition: none; }
+}
+/* 整頁：單色，不用格子 */
+.game-page {
+    background: #fbeccb;
+}
+
+/* 遮陽棚（原版：紅白條紋、22px） */
+.playfield::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 22px;
+    z-index: 4;
+    background: repeating-linear-gradient(90deg, #d9534f 0 28px, #fff8e9 28px 56px);
+    border-bottom: 4px solid #75472e;
+    pointer-events: none;
+}
+
+/* 遊戲區底色＋小點點 */
+.playfield {
+    background:
+        radial-gradient(circle, rgba(212,164,119,.35) 2px, transparent 3px) 0 0 / 24px 24px,
+        linear-gradient(180deg, #fff8e9 0%, #f8dfb5 100%);
+}
+
+/* 木頭櫃檯 */
+.playfield::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 44px;
+    z-index: 1;
+    background:
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(74,42,24,.25) 38px 40px),
+        linear-gradient(#b87545, #8a5232);
+    border-top: 4px solid #75472e;
+    pointer-events: none;
+}

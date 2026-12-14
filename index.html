@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant"> <!--網頁語言設置為繁體中文-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>助我一臂之力，靠賣土耳其冰淇淋奪回屬於我的一切!</title>
+
+    <!-- 連接 CSS 美化檔案 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="cover-page">
+<!-- 右上角：語言按鈕 + 換裝按鈕 + 排行榜按鈕 + 音樂開關按鈕 -->
+    <button id="langBtn" title="語言切換區 / Language" aria-label="開啟語言切換區">🌐</button>
+    <button id="wardrobeBtn" title="角色換裝區" aria-label="開啟角色換裝區">👗</button>
+    <button id="rankBtn" title="排行榜" aria-label="開啟排行榜">🏆</button>
+    <button id="musicBtn" title="開關音樂" aria-label="開關音樂">🔊</button>
+
+    <!-- 語言切換區視窗 -->
+    <div id="langModal" class="rank-modal" hidden>
+        <div class="rank-panel" role="dialog" aria-label="語言切換區">
+            <button id="langClose" class="rank-close" aria-label="關閉">✖</button>
+            <h2 class="rank-title">🌐 語言切換區 🌐</h2>
+            <div class="wardrobe-list" id="langList">
+                <button type="button" class="costume-card lang-card" data-lang="zh">
+                    <span class="lang-big">中文</span>
+                    <span class="costume-tag" data-tag></span>
+                </button>
+                <button type="button" class="costume-card lang-card" data-lang="zy">
+                    <span class="lang-big" id="langZyLabel">ㄅㄆㄇ</span>
+                    <span class="costume-tag" data-tag></span>
+                </button>
+            </div>
+            <p class="lang-sample">歡迎光臨！</p>
+            <p class="rank-tip">選擇你想使用的語言。</p>
+        </div>
+    </div>
+
+    <!-- 角色換裝區視窗 -->
+    <div id="wardrobeModal" class="rank-modal" hidden>
+        <div class="rank-panel" role="dialog" aria-label="角色換裝區">
+            <button id="wardrobeClose" class="rank-close" aria-label="關閉">✖</button>
+            <h2 class="rank-title">👗 角色換裝區 👗</h2>
+            <div class="wardrobe-preview">
+                <img id="wardrobePreview" src="assets/costume_classic.png" alt="目前的角色造型">
+            </div>
+            <p id="wardrobeName" class="wardrobe-name">小勛</p>
+            <div id="wardrobeList" class="wardrobe-list"></div>
+            <p class="rank-tip">選一套喜歡的造型，會馬上換上，下次進來也會記得。</p>
+        </div>
+    </div>
+    <!-- 封面背景音樂 -->
+    <audio id="bgm" src="assets/cover_music.m4a" loop preload="auto"></audio>
+
+
+    <!-- 遊戲標題 -->
+    <div class="game-title">
+    <p class="subtitle">TURKISH ICE CREAM SHOP</p>
+    <h1>助我一臂之力！</h1>
+    <h2>靠賣土耳其冰淇淋奪回屬於我的一切！</h2>
+</div>
+
+ <!-- 富豪排行榜視窗 -->
+    <div id="rankModal" class="rank-modal" hidden>
+        <div class="rank-panel" role="dialog" aria-label="富豪排行榜">
+            <button id="rankClose" class="rank-close" aria-label="關閉">✖</button>
+            <h2 class="rank-title">🏆 富豪排行榜 🏆</h2>
+
+            <ol class="rank-list" id="rankList"></ol>
+
+            <p class="rank-tip">努力賣冰淇淋，登上富豪榜吧！</p>
+        </div>
+    </div>
+
+    <!-- 人物與冰淇淋攤車 -->
+<div class="shop-scene">
+
+    <!-- 冰淇淋攤車 -->
+    <div class="stall">
+        <img src="assets/icecream_stall.png" alt="土耳其冰淇淋攤車">
+    </div>
+
+    <!-- 遊戲人物 -->
+    <div class="character">
+        <img
+    id="ownerImage"
+    data-player-img
+    src="assets/owner.png"
+    alt="冰淇淋店老闆"
+>
+    </div>
+
+</div>
+    
+    <!-- 遊戲介紹 -->
+    <p class="welcome-text">🍦 歡迎光臨！準備好迎接挑戰了嗎？ 🍦</p>
+
+    <!-- 開始遊戲按鈕 -->
+    <button class="start-btn" onclick="location.href='register.html'">
+    ▶ 開始遊戲
+</button>
+
+</body>
+<script src="config.js"></script>
+<script src="costume.js"></script>
+<script src="lang.js"></script>
+<script src="script.js"></script>
+</html>

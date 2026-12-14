@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玩家資料管理</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="admin-page">
+    <div class="admin-wrap">
+
+        <header class="admin-header">
+            <div>
+                <h1>🍦 玩家資料管理</h1>
+                <p>管理者專用：查看所有註冊玩家</p>
+            </div>
+            <button onclick="loadPlayers()">重新整理資料</button>
+        </header>
+
+        <!-- 玩家列表（Read） -->
+        <section class="panel">
+            <h2>玩家列表</h2>
+            <p class="hint">按「重新整理資料」並輸入管理者密碼後，玩家會依序列在下方。</p>
+            <p id="message" class="status" role="status"></p>
+
+            <div class="table-scroll">
+                <table class="player-table">
+                    <thead>
+                        <tr>
+                            <th>玩家ID</th>
+                            <th>玩家帳號</th>
+                            <th>玩家暱稱</th>
+                            <th>註冊時間</th>
+                            <th>累積金幣</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="playerList">
+                        <tr><td colspan="5" class="empty">尚未載入資料</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 刪除玩家（Delete） -->
+        <section class="panel danger-zone">
+            <h2>🗑️ 刪除玩家帳號</h2>
+            <p class="hint">刪除後無法復原，請確認帳號正確。</p>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="deleteAccount">玩家帳號</label>
+                    <input type="text" id="deleteAccount" placeholder="輸入要刪除的玩家帳號" autocomplete="off">
+                </div>
+
+                <div class="field">
+                    <label for="adminPassword">管理者密碼</label>
+                    <input type="password" id="adminPassword" placeholder="輸入管理者密碼" autocomplete="off">
+                </div>
+
+                <button class="danger" onclick="deletePlayer()">刪除玩家</button>
+            </div>
+
+            <p id="deleteMessage" class="status" role="status"></p>
+        </section>
+
+    </div>
+
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

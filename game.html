@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>助我一臂之力，靠賣土耳其冰淇淋奪回屬於我的一切!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="ending.css">
+</head>
+
+<body class="game-page">
+
+    <!-- 遊戲上方資訊 -->
+    <div class="game-header">
+        <div><small>🪙 金幣</small><b><span id="coins">0</span></b></div>
+        <div><small>⏱️ 剩餘時間</small><b><span id="time">60</span> 秒</b></div>
+        <div><small>🔥 連擊</small><b><span id="combo">0</span></b></div>
+    </div>
+
+    <!-- 客人所在區域 -->
+    <div class="customer-area">
+        <span id="customer">🧑</span>
+        <span id="message">客人正在等待冰淇淋！</span>
+    </div>
+
+    <!-- 遊戲區：三條軌道，最下方是長鐵棍 -->
+    <div class="playfield" id="playfield">
+        <div class="lane" data-lane="0" hidden><kbd>A</kbd></div>
+        <div class="lane" data-lane="1" hidden><kbd>S</kbd></div>
+        <div class="lane" data-lane="2"><kbd>D</kbd></div>
+        <div class="lane" data-lane="3"><kbd>F</kbd></div>
+        <div class="lane" data-lane="4"><kbd>G</kbd></div>
+        <div class="hit-line"></div>
+        <div class="rod" id="rod"><div class="rod-stick"></div><div class="rod-tip"></div></div>
+
+        <!-- 選擇難度 -->
+        <div class="overlay" id="menu">
+            <h3>選擇口味（難度）</h3>
+            <button data-level="vanilla">🍦 香草（初級）</button>
+            <button data-level="strawberry">🍓 草莓（中級）</button>
+            <button data-level="chocolate">🍫 巧克力（高級）</button>
+            <p>冰淇淋和甜筒落到鐵棍時按下軌道的按鍵（或點擊軌道）<br>
+               初級：D F G／中級：S D F G／高級：A S D F G<br>
+               長條按越久金幣越多，看到 ✋ 千萬別按！</p>
+        </div>
+
+        <!-- 暫停 -->
+        <div class="overlay" id="pauseScreen" hidden>
+            <h3>暫停中</h3>
+            <button id="resumeBtn">繼續</button>
+        </div>
+
+        <!-- 結算 -->
+        <div class="overlay" id="result" hidden>
+            <h3 id="resultTitle"></h3>
+            <div id="resultText"></div>
+            <button id="againBtn">再玩一次</button>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="pauseBtn" disabled>暫停（Esc）</button>
+        <button id="gameLangBtn">🌐 語言</button>
+        <button id="gameRankBtn">🏆 排行榜</button>
+        <button onclick="location.href='index.html'">返回封面</button>
+    </div>
+
+    <!-- 語言切換區視窗 -->
+    <div id="langModal" class="rank-modal" hidden>
+        <div class="rank-panel" role="dialog" aria-label="語言切換區">
+            <button id="langClose" class="rank-close" aria-label="關閉">✖</button>
+            <h2 class="rank-title">🌐 語言切換區 🌐</h2>
+            <div class="wardrobe-list" id="langList">
+                <button type="button" class="costume-card lang-card" data-lang="zh">
+                    <span class="lang-big">中文</span>
+                    <span class="costume-tag" data-tag></span>
+                </button>
+                <button type="button" class="costume-card lang-card" data-lang="zy">
+                    <span class="lang-big" id="langZyLabel">ㄅㄆㄇ</span>
+                    <span class="costume-tag" data-tag></span>
+                </button>
+            </div>
+            <p class="lang-sample">歡迎光臨！</p>
+            <p class="rank-tip">選擇你想使用的語言。</p>
+        </div>
+    </div>
+
+    <!-- 富豪排行榜視窗 -->
+    <div id="rankModal" class="rank-modal" hidden>
+        <div class="rank-panel" role="dialog" aria-label="富豪排行榜">
+            <button id="rankClose" class="rank-close" aria-label="關閉">✖</button>
+            <h2 class="rank-title">🏆 富豪排行榜 🏆</h2>
+            <ol class="rank-list" id="rankList"></ol>
+            <p class="rank-tip">努力賣冰淇淋，登上富豪榜吧！</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="costume.js"></script>
+    <script src="lang.js"></script>
+
+    <script src="chart.js"></script>
+    <script src="game.js"></script>
+    <script src="gametools.js"></script>
+    <script src="ending.js"></script>
+</body>
+</html>

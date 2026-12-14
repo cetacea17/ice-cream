@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>遊戲劇情</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="comic-page">
+
+<!-- 第一幕：董事會 -->
+<section class="story-scene comic" id="scene1">
+    <h2 class="scene-title">第一幕：董事會</h2>
+
+    <div class="comic-grid">
+        <!-- 格 1：三位董事依序登場 -->
+        <div class="panel panel-board" style="--d: 0.2s">
+            <div class="speed-lines"></div>
+            <div class="directors-row">
+                <img class="director d1" src="assets/純.png" alt="純">
+                <img class="director d2" src="assets/喬.png" alt="喬">
+                <img class="director d3" src="assets/簡.png" alt="簡">
+            </div>
+            <div class="board-table"></div>
+        </div>
+
+        <!-- 格 2：對話框 -->
+        <div class="panel panel-talk" style="--d: 2.3s">
+            <div class="bubble">
+                <p class="typed" data-text="你以為我們不知道你偷走公司機密嗎?" data-delay="2900"></p>
+            </div>
+        </div>
+    </div>
+
+    <button class="next-btn" onclick="nextScene(2)">下一幕 ▶</button>
+    <p class="skip-tip">點一下畫面可以跳過動畫</p>
+</section>
+
+<!-- 第二幕：老闆被陷害 -->
+<section class="story-scene comic" id="scene2" style="display: none;">
+    <h2 class="scene-title">第二幕：被趕出公司</h2>
+
+    <div class="comic-grid two-col">
+        <!-- 格 1：老闆震驚 -->
+        <div class="panel panel-boss" style="--d: 0.2s">
+            <div class="speed-lines shock"></div>
+            <img class="boss-img" src="assets/owner.png" alt="老闆" data-player-img data-scene2>
+            <span class="sfx">!?</span>
+        </div>
+
+        <!-- 格 2：內心獨白 -->
+        <div class="panel panel-talk" style="--d: 1.4s">
+            <div class="bubble thought">
+                <p class="typed" data-text="不是我偷的，到底是誰陷害我" data-delay="2000"></p>
+            </div>
+        </div>
+    </div>
+
+    <button class="next-btn" onclick="nextScene(3)">下一幕 ▶</button>
+    <p class="skip-tip">點一下畫面可以跳過動畫</p>
+</section>
+
+<!-- 第三幕：請求玩家幫忙 -->
+<section class="story-scene comic" id="scene3" style="display: none;">
+    <h2 class="scene-title">第三幕：最後的希望</h2>
+
+    <div class="comic-grid two-col">
+        <!-- 格 1：角色望向玩家，伸手請求 -->
+        <div class="panel panel-boss night" style="--d: 0.2s">
+            <div class="spotlight"></div>
+            <img class="boss-img plead" src="assets/owner.png" alt="老闆" data-player-img data-scene2>
+        </div>
+
+        <!-- 格 2：請求 -->
+        <div class="panel panel-talk" style="--d: 1.2s">
+            <div class="bubble">
+                <p class="typed" id="askText" data-text="你願意助我一臂之力，奪回屬於我的一切嗎？" data-delay="1900"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="choices">
+        <button class="choice-btn yes" onclick="location.href='game.html'">🍦 我願意！</button>
+        <button class="choice-btn maybe" id="maybeBtn" onclick="maybeClick()">再想想…</button>
+    </div>
+    <p class="skip-tip">點一下畫面可以跳過動畫</p>
+</section>
+
+<script src="costume.js"></script>
+<script src="lang.js"></script>
+<script>
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let timers = [];
+
+function clearTimers() {
+    timers.forEach(t => { clearTimeout(t); clearInterval(t); });
+    timers = [];
+}
+
+// 立刻完成目前這一幕：文字全部顯示、按鈕出現、動畫跳到結尾
+function finishScene(scene) {
+    clearTimers();
+    scene.querySelectorAll(".typed").forEach(el => { el.innerHTML = LANG.html(el.dataset.text); });
+    scene.classList.add("skip", "done");
+}
+
+// 開始播放一幕：格子依序出現，之後對話逐字打出
+function startScene(scene) {
+    clearTimers();
+    scene.classList.remove("skip", "done");
+    if (reduceMotion) { finishScene(scene); return; }
+
+    let lastEnd = 0;
+    scene.querySelectorAll(".typed").forEach(el => {
+        const text = el.dataset.text;
+        const total = LANG.length(text);
+        const delay = parseInt(el.dataset.delay, 10);
+        el.textContent = "";
+        timers.push(setTimeout(() => {
+            let i = 0;
+            const iv = setInterval(() => {
+                i++;
+                el.innerHTML = LANG.typed(text, i);
+                if (i >= total) clearInterval(iv);
+            }, 70);
+            timers.push(iv);
+        }, delay));
+        lastEnd = Math.max(lastEnd, delay + total * 70);
+    });
+    timers.push(setTimeout(() => scene.classList.add("done"), lastEnd + 300));
+}
+
+function nextScene(sceneNumber) {
+    const target = document.getElementById("scene" + sceneNumber);
+    if (!target) { location.href = "game.html"; return; }
+
+    document.querySelectorAll(".story-scene").forEach(scene => {
+        scene.style.display = "none";
+    });
+    target.style.display = "block";   // 重新顯示時，漫畫格動畫會從頭播放
+    startScene(target);
+}
+
+// 點畫面跳過動畫（按鈕本身不算）
+document.querySelectorAll(".story-scene").forEach(scene => {
+    scene.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        if (!scene.classList.contains("done")) finishScene(scene);
+    });
+});
+
+// 第三幕：玩家選「再想想」時，角色會再懇求一次，之後兩個選項都能進入遊戲
+let asked = false;
+
+function maybeClick() {
+    // 如果已經按過一次，就進入遊戲
+    if (asked) {
+        location.href = "game.html";
+        return;
+    }
+
+    asked = true;
+
+    // 隱藏「我願意！」按鈕
+    const yesBtn = document.querySelector("#scene3 .choice-btn.yes");
+    yesBtn.style.display = "none";
+
+    // 更換老闆說的話
+    const el = document.getElementById("askText");
+    const text = "拜託你了……現在我只剩下你了！";
+    const total = LANG.length(text);
+
+    clearTimers();
+    el.innerHTML = "";
+
+    let i = 0;
+
+    const iv = setInterval(() => {
+        i++;
+        el.innerHTML = LANG.typed(text, i);
+
+        if (i >= total) clearInterval(iv);
+    }, 70);
+
+    timers.push(iv);
+
+    // 將「再想想」改成「好啦，我幫你！」
+    const btn = document.getElementById("maybeBtn");
+    btn.innerHTML = '<span class="zy" data-plain="好啦，我幫你！"></span>';
+    LANG.apply(btn);
+}
+
+
+startScene(document.getElementById("scene1"));
+</script>
+
+</body>
+</html>
